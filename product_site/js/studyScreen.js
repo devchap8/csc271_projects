@@ -10,6 +10,7 @@ const sentenceTranslation = document.querySelector(".sentence-translation");
 const cardImg = document.querySelector(".card-image");
 const wordReading = document.querySelector(".word-reading");
 const definition = document.querySelector(".definition");
+const moreSentences = document.querySelector(".more-sentences");
 const sentenceNumber = document.querySelector(".sentence-number");
 const sentenceTotal = document.querySelector(".sentence-total");
 const answerIntervals = Array.from(document.querySelectorAll(".answer-interval"));
@@ -17,6 +18,9 @@ const main = document.querySelector("main");
 const footer = document.querySelector("footer");
 const doneScreen = document.querySelector(".done-message-container");
 const studyAgainButton = document.querySelector(".study-again-button");
+const showAnswerContainer = document.querySelector(".show-answer-container");
+const showAnswerButton = document.querySelector(".show-answer-button");
+const cardBackElements = Array.from(document.querySelectorAll(".card-back"));
 
 function getAnswers() {
     const answers = Array.from(document.querySelectorAll(".answer"));
@@ -35,6 +39,17 @@ let currCardsAmt = cards.length;
 let currCard;
 const getRandomCard = () => cards[Math.floor(Math.random() * cards.length)];
 
+function showFront() {
+    cardBackElements.forEach(el => el.classList.add("hidden"));
+    showAnswerContainer.classList.remove("hidden");
+    showAnswerButton.focus();
+}
+
+function showBack() {
+    cardBackElements.forEach(el => el.classList.remove("hidden"));
+    showAnswerContainer.classList.add("hidden");
+}
+
 function loadCard(card) {
     currCard = card;
     word.innerHTML = card.word;
@@ -45,12 +60,14 @@ function loadCard(card) {
     cardImg.alt = card.imageAlt;
     wordReading.innerHTML = card.reading;
     definition.innerHTML = card.definition;
+    moreSentences.textContent = `See other example sentences for "${card.word}" ->`;
     sentenceNumber.innerHTML = card.sentenceNumber;
     sentenceTotal.innerHTML = card.sentenceTotal;
     const intervals = Object.values(card.intervals);
     for(let i = 0; i < intervals.length; i++) {
         answerIntervals[i].innerHTML = intervals[i];
     }
+    showFront(); // every new card starts on its front side
 }
 
 function loadRandomCard() {
@@ -92,13 +109,13 @@ function showDoneScreen() {
 function hideDoneScreen() {
     main.classList.remove("hidden");
     footer.classList.remove("hidden");
-    doneScreen.classList.add("hidden");    
+    doneScreen.classList.add("hidden");
 }
 
 function resetCards() {
     cards = [...cardData];
-    currCardsAmt = cards.length;   
-    numCards.innerHTML = currCardsAmt; 
+    currCardsAmt = cards.length;
+    numCards.innerHTML = currCardsAmt;
 }
 
 function studyAgain() {
@@ -109,10 +126,10 @@ function studyAgain() {
 
 function addEventListeners() {
     document.addEventListener("DOMContentLoaded", onDOMContentLoaded);
+    showAnswerButton.addEventListener("click", showBack);
     answers.forEach(answer => answer.childElements.answerButton.addEventListener
         ("click", () => onButtonClick(answer.childElements.answerButton.innerHTML.toLowerCase())));
     studyAgainButton.addEventListener("click", studyAgain)
 }
 
 addEventListeners();
-

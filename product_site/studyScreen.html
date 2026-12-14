@@ -8,8 +8,8 @@ first opening the page only the top half of the page will be shown. When the
 user thinks they know the definition, they press a button to show the back side,
 with the reading of the word, the definition, the reading of the sentence, and
 the sentence translated. The reading of the sentence and sentence translation
-appears in the top half on this screen, but will not be shown before the 
-definition is shown. 
+appears in the top half on this screen, but will not be shown before the
+definition is shown.
  -->
 
 <!DOCTYPE html>
@@ -64,20 +64,24 @@ definition is shown.
             <div class="sentence-count">Sentence <span class="sentence-number">4</span> of <span class="sentence-total">10</span> for this word</div>
             <h1 class="word">時計</h1>
             <p class="sentence">この時計は十分遅れています</p>
-            <p class="sentence-reading">このとけいはじゅっぷんおくれています</p>
-            <p class="sentence-translation">This clock is ten minutes slow.</p>
+            <p class="sentence-reading card-back hidden">このとけいはじゅっぷんおくれています</p>
+            <p class="sentence-translation card-back hidden">This clock is ten minutes slow.</p>
         </div>
 
-        <hr>
+        <hr class="card-back hidden">
 
-        <div class="main-bottom">
+        <div class="main-bottom card-back hidden">
             <img class="card-image" src="images/watch.jpg" alt="wristwatch">
             <h2 class="word-reading">とけい</h2>
             <div class="definition">clock; watch; timepiece</div>
             <a class="more-sentences" href="./signup.html">See other example sentences for "時計" -></a>
         </div>
 
-        <div class="answer-button-container">
+        <div class="show-answer-container">
+            <button class="answer-button show-answer-button">Show Answer</button>
+        </div>
+
+        <div class="answer-button-container card-back hidden">
             <div class="answer">
                 <div class="answer-interval">10m</div>
                 <button class="answer-button" id="again">Again</button>

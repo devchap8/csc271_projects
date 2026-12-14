@@ -429,6 +429,16 @@ footer li a:hover {
         grid-template-columns: 1fr;
     }
 
+    /* How it works */
+    ol {
+        grid-template-columns: 1fr;
+    }
+
+    /* Personas */
+    .persona-grid {
+        grid-template-columns: 1fr;
+    }
+
 }
 
 /* Phone */
